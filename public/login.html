@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Login - JACK</title>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; margin-top: 50px; }
+    .card { width: 300px; margin: auto; padding: 20px; border: 1px solid #ccc; border-radius: 8px; }
+    input { width: 100%; padding: 8px; margin: 5px 0; }
+    button { width: 100%; padding: 10px; background: #7BAE7F; border: none; color: white; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>JACK.</h1>
+  <div class="card">
+    <h3>Ingresar con email y contraseña</h3>
+    <input type="email" id="email" placeholder="Correo" />
+    <input type="password" id="password" placeholder="Contraseña" />
+    <button onclick="login()">INGRESAR</button>
+    <p id="msg"></p>
+  </div>
+
+  <script>
+    async function login() {
+      const email = document.getElementById("email").value;
+      const password = document.getElementById("password").value;
+
+      const res = await fetch("/api/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, password })
+      });
+
+      const data = await res.json();
+      if (data.ok) {
+        // Redirigir a pantalla de bienvenida
+        localStorage.setItem("token", data.token);
+        localStorage.setItem("name", data.name);
+        window.location.href = "bienvenido.html";
+      } else {
+        document.getElementById("msg").innerText = data.msg;
+      }
+    }
+  </script>
+</body>
+</html>

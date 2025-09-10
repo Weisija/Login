@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Bienvenido - JACOBO</title>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; margin-top: 100px; }
+    button { padding: 10px 20px; background: #7BAE7F; border: none; color: white; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>JACOBO.</h1>
+  <h2 id="welcome"></h2>
+  <p>Inicio de sesión correcto.</p>
+  <button onclick="logout()">Salir</button>
+
+  <script>
+    const name = localStorage.getItem("name") || "Usuario";
+    document.getElementById("welcome").innerText = "Bienvenido, " + name;
+
+    function logout() {
+      localStorage.clear();
+      window.location.href = "login.html";
+    }
+  </script>
+</body>
+</html>
